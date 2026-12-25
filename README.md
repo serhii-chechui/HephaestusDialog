@@ -35,3 +35,10 @@ layer, and (later) a GraphView authoring editor.
   Addressables) — the core only declares them.
 
 See `docs/dialog-refactor-ddr.md` in the game repo for the full design decision record.
+
+## License
+
+Copyright (C) 2026-2026 Serhii Chechui (WTFGames).
+
+Hephaestus Dialog is licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/)
+(`MPL-2.0`). See [LICENSE.md](LICENSE.md) for the full text.
