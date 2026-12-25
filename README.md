@@ -1,7 +1,7 @@
 # WTFGames Dialog
 
 A branching dialog system split into an engine-agnostic core, a JSON serialization
-layer, and (later) a GraphView authoring editor.
+layer, and a GraphView authoring editor.
 
 > **The Core is pure C#** — its assembly (`com.wtfgames.hephaestus.dialog.core`) is compiled
 > with `noEngineReferences: true` and depends on nothing but the BCL. It has **no
@@ -9,13 +9,37 @@ layer, and (later) a GraphView authoring editor.
 > the WTFGames package family, not a runtime coupling. Consumers wire the system to their
 > engine/UI/DI/content stack through the ports below.
 
+## Installation
+
+Requires Unity `6000.3` or newer. Add the scoped registry to `Packages/manifest.json`, then add
+the package:
+
+```json
+{
+  "scopedRegistries": [
+    {
+      "name": "WTFGames",
+      "url": "https://upm.wtfgames.com.ua/",
+      "scopes": ["com.wtfgames.hephaestus"]
+    }
+  ],
+  "dependencies": {
+    "com.wtfgames.hephaestus.dialog": "0.1.1"
+  }
+}
+```
+
+`com.unity.nuget.newtonsoft-json` `3.2.2` is installed with it. If your code uses assembly
+definitions, reference the assemblies you need from the table below. Open the authoring window
+with **Window → WTFGames Dialog → Graph Editor**.
+
 ## Assemblies
 
 | Assembly | Platform | Depends on | Purpose |
 |----------|----------|------------|---------|
 | `com.wtfgames.hephaestus.dialog.core` | any (`noEngineReferences`) | BCL only | Graph model, runner, condition/action registry, ports. |
 | `com.wtfgames.hephaestus.dialog.serialization` | any | Core + Newtonsoft.Json | Read/write the JSON dialog format, schema versioning + migrations. |
-| `com.wtfgames.hephaestus.dialog.editor` | Editor | Core + Serialization + GraphView | *(Phase 3)* Node-graph authoring window. |
+| `com.wtfgames.hephaestus.dialog.editor` | Editor | Core + Serialization + GraphView | Node-graph authoring window. |
 
 ## Core concepts
 
