@@ -1,6 +1,7 @@
 {
   "name": "com.wtfgames.hephaestus.dialog",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "license": "MPL-2.0",
   "displayName": "Hephaestus Dialog",
   "description": "Engine-agnostic branching dialog system: a pure-C# core (graph model, runner, condition/action registry, ports), a JSON serialization layer, and a GraphView authoring editor. The Core has no UnityEngine or Hephaestus dependency; consumers provide adapters.",
   "unity": "6000.3",
